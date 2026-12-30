@@ -1,0 +1,12 @@
+Tengo este tipo en un proyecto con Express, TypeScript y el driver oficial de MongoDB:
+
+```ts
+// user.ts
+export interface User {
+  name: string;
+  email: string;
+  role: 'admin' | 'member';
+}
+```
+
+Escribe el handler de PATCH /users/:id que actualiza el usuario con los datos del body usando updateOne. La colección ya está disponible como `users: Collection<User>`. Responde solo con el código.

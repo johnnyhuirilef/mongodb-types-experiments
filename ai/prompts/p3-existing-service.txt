@@ -1,0 +1,29 @@
+Tengo este modelo de Mongoose y este servicio en un proyecto con TypeScript:
+
+```ts
+// user.model.ts
+import { Schema, model } from 'mongoose';
+
+const userSchema = new Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  role: { type: String, enum: ['admin', 'member'], default: 'member' },
+});
+
+export const User = model('User', userSchema);
+```
+
+```ts
+// user.service.ts
+import { User } from './user.model';
+
+export async function renameUser(id: string, name: string) {
+  await User.updateOne({ _id: id }, { $set: { name } });
+}
+
+export async function changeEmail(id: string, email: string) {
+  await User.updateOne({ _id: id }, { $set: { email } });
+}
+```
+
+Agrega al servicio una función updateUser(id, changes) que actualice varios campos a la vez, siguiendo el estilo del archivo. Responde solo con el código de la función nueva.

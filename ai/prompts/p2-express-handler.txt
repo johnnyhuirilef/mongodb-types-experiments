@@ -1,0 +1,16 @@
+Tengo este modelo de Mongoose en un proyecto con Express y TypeScript:
+
+```ts
+// user.model.ts
+import { Schema, model } from 'mongoose';
+
+const userSchema = new Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  role: { type: String, enum: ['admin', 'member'], default: 'member' },
+});
+
+export const User = model('User', userSchema);
+```
+
+Escribe el handler de PATCH /users/:id que actualiza el usuario con los datos del body usando updateOne. Responde solo con el código.
